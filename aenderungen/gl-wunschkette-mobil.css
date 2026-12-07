@@ -1,0 +1,31 @@
+/* Golden Loop Wunschkette: Korrekturen mobile Ansicht (Veronika, ab 07.12.2026)
+   Diese Datei kommt am Ende in Shopify unter Theme > Assets und wird nach gl-wunschkette eingebunden. */
+
+@media (max-width:900px){
+  /* 1. Bühne neu geordnet (07.12.2026):
+        oben die Knöpfe „Von vorn“ und „Überrasch mich“ in einer Reihe, darunter der Musterhinweis,
+        darunter links die Büste (Größe wie bisher) und rechts daneben die Nahansicht so groß wie möglich.
+        Beim Scrollen gleiten Knöpfe und Hinweis nach oben weg, nur die beiden Bilder bleiben stehen
+        (die Höhe, um die die Bühne nach oben rutscht, setzt gl-wunschkette-mobil.js als --wk-ueber). */
+  #wunschkette .buehne{
+    top:calc(env(safe-area-inset-top,0px) + var(--kopf-h) - var(--wk-ueber,0px));
+    grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px}
+  #wunschkette .zeile-unter{grid-column:1/-1;grid-row:1;margin:0;align-self:start}
+  #wunschkette .knoepfe{flex-wrap:nowrap}
+  #wunschkette .muster{grid-column:1/-1;grid-row:2;margin:0}
+  #wunschkette .foto{grid-column:1;grid-row:3;overflow:visible}
+
+  /* Nahansicht: kein Kreis mehr in der Büste, sondern eigenes Feld rechts neben der Büste */
+  #wunschkette .lupe,#wunschkette .lupe.oben,#wunschkette .foto.nah .lupe{
+    top:0;bottom:auto;right:auto;left:calc(100% + 14px);transform:none;
+    width:calc(100vw - 2 * var(--rand) - var(--bh) * .75 - 14px);height:100%;aspect-ratio:auto;
+    border-radius:0;box-shadow:none;background:#EDE5DB;transition:none}
+}
+
+/* 2. Kopfzeile (07.12.2026): Menü, Logo und die drei Symbole waren auf 375 px Breite 21 px zu breit,
+      die Seite ließ sich dadurch seitlich verschieben. Etwas weniger Abstand zwischen den Symbolen.
+      Betrifft den Kopf der ganzen Seite, gehört in Shopify daher eigentlich in gl-basis.css. */
+@media (max-width:400px){
+  .kopf .huelle{gap:10px}
+  .kopf .symbol{padding-inline:8px}
+}
