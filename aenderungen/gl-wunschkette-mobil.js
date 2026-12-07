@@ -42,12 +42,23 @@
 
   new MutationObserver(function () {
     var wert = lupe.getAttribute("viewBox") || "";
-    if (wert === gesetzt || foto.classList.contains("nah")) return; // eigene Änderung oder Maus-Lupe am Desktop
+    if (wert === gesetzt) return; // eigene Änderung
     var v = wert.split(/[\s,]+/).map(Number);
     if (v.length !== 4 || v.some(isNaN)) return;
+    if (foto.classList.contains("nah")) { // Maus über der Büste: Ausschnitt nur an das hochformatige Feld anpassen
+      if (!handy.matches) return;
+      var r = box.getBoundingClientRect(), h = r.width ? v[2] * r.height / r.width : v[3];
+      gesetzt = [v[0], v[1] + v[3] / 2 - h / 2, v[2], h].map(function (n) { return n.toFixed(1); }).join(" ");
+      lupe.setAttribute("viewBox", gesetzt);
+      return;
+    }
     basis = { x: v[0], y: v[1], w: v[2], h: v[3] };
     setzen();
   }).observe(lupe, { attributes: true, attributeFilter: ["viewBox"] });
+
+  /* 3. Mit Maus über dem rechten Feld passiert nichts: die Bewegung erreicht die Maus-Lupe des Themes nicht
+        (das Feld liegt im Code innerhalb der Büste, sonst würde die Lupe Stellen außerhalb des Bildes zeigen). */
+  box.addEventListener("pointermove", function (e) { if (handy.matches) e.stopPropagation(); });
 
   box.setAttribute("role", "button");
   box.setAttribute("tabindex", "0");

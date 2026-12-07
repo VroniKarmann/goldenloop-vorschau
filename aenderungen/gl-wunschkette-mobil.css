@@ -33,6 +33,11 @@
     background:rgba(255,253,250,.92);box-shadow:0 0 0 1px #c9ab64;color:#5e4a2c;font:400 20px/27px var(--sans);text-align:center}
   #wunschkette .lupe[data-stufe="2"]::after{content:"\2212"}
   #wunschkette .lupe:focus-visible{outline:2px solid #c9ab64;outline-offset:2px}
+
+  /* Mit Maus (schmales Desktop-Fenster): die Lupe folgt nicht mehr dem Zeiger, sondern zeigt im rechten Feld
+     genau die Stelle, über der die Maus auf der Büste steht. Die Position setzt das Theme-Skript inline, daher !important. */
+  #wunschkette .foto.nah .lupe{left:calc(100% + 14px)!important;top:0!important}
+  #wunschkette .foto.nah .lupe::after{display:none}
 }
 
 /* 3. Texte auf kleinen Handys (iPhone 13 mini, 375 px), 07.12.2026:
