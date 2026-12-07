@@ -10,10 +10,14 @@
   #wunschkette .buehne{
     top:calc(env(safe-area-inset-top,0px) + var(--kopf-h) - var(--wk-ueber,0px));
     grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px}
-  #wunschkette .zeile-unter{grid-column:1/-1;grid-row:1;margin:0;align-self:start}
+  /* Reihenfolge (07.12.2026, zweite Runde): Musterhinweis zuerst, darunter die Knöpfe */
+  #wunschkette .muster{grid-column:1/-1;grid-row:1;margin:0}
+  #wunschkette .zeile-unter{grid-column:1/-1;grid-row:2;margin:0;align-self:start}
   #wunschkette .knoepfe{flex-wrap:nowrap}
-  #wunschkette .muster{grid-column:1/-1;grid-row:2;margin:0}
   #wunschkette .foto{grid-column:1;grid-row:3;overflow:visible}
+  /* rechtes Feld schon vor der Garnwahl als leere beige Fläche (liegt unter der Nahansicht) */
+  #wunschkette .foto::before{content:"";position:absolute;top:0;left:calc(100% + 14px);height:100%;
+    width:calc(100vw - 2 * var(--rand) - var(--bh) * .75 - 14px);background:#EDE5DB}
 
   /* Nahansicht: kein Kreis mehr in der Büste, sondern eigenes Feld rechts neben der Büste */
   #wunschkette .lupe,#wunschkette .lupe.oben,#wunschkette .foto.nah .lupe{
@@ -29,6 +33,14 @@
     background:rgba(255,253,250,.92);box-shadow:0 0 0 1px #c9ab64;color:#5e4a2c;font:400 20px/27px var(--sans);text-align:center}
   #wunschkette .lupe[data-stufe="2"]::after{content:"\2212"}
   #wunschkette .lupe:focus-visible{outline:2px solid #c9ab64;outline-offset:2px}
+}
+
+/* 3. Texte auf kleinen Handys (iPhone 13 mini, 375 px), 07.12.2026:
+      Musterhinweis in zwei Zeilen, alle Einleitungstexte der Schritte in einer gemeinsamen Größe,
+      so dass sie in zwei Zeilen passen (Ausnahme: der lange Text bei den Anhängern braucht drei). */
+@media (max-width:480px){
+  #wunschkette .muster{font-size:12px;letter-spacing:-.01em}
+  #wunschkette .schritt .intro{font-size:13px;line-height:1.45;letter-spacing:-.02em}
 }
 
 /* 2. Kopfzeile (07.12.2026): Menü, Logo und die drei Symbole waren auf 375 px Breite 21 px zu breit,
