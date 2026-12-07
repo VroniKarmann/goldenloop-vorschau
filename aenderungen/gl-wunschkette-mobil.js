@@ -59,6 +59,13 @@
   /* 3. Mit Maus über dem rechten Feld passiert nichts: die Bewegung erreicht die Maus-Lupe des Themes nicht
         (das Feld liegt im Code innerhalb der Büste, sonst würde die Lupe Stellen außerhalb des Bildes zeigen). */
   box.addEventListener("pointermove", function (e) { if (handy.matches) e.stopPropagation(); });
+  // Springt die Maus direkt von der Büste ins rechte Feld, zurück zur normalen Ansicht (wie beim Verlassen der Büste)
+  box.addEventListener("pointerenter", function (e) {
+    if (!handy.matches || e.pointerType !== "mouse" || !foto.classList.contains("nah")) return;
+    foto.classList.remove("nah");
+    box.style.left = box.style.top = "";
+    if (window.GLW && GLW.neuZeichnen) GLW.neuZeichnen();
+  });
 
   box.setAttribute("role", "button");
   box.setAttribute("tabindex", "0");
