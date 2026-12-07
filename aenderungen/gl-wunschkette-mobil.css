@@ -20,6 +20,15 @@
     top:0;bottom:auto;right:auto;left:calc(100% + 14px);transform:none;
     width:calc(100vw - 2 * var(--rand) - var(--bh) * .75 - 14px);height:100%;aspect-ratio:auto;
     border-radius:0;box-shadow:none;background:#EDE5DB;transition:none}
+
+  /* Nahansicht antippbar: Stufe 1 etwas weiter weg, Stufe 2 ganz nah (gl-wunschkette-mobil.js).
+     Das Zeichen unten rechts zeigt, was ein Tippen bewirkt. */
+  #wunschkette .lupe{pointer-events:auto;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  #wunschkette .lupe[data-stufe="2"]{cursor:zoom-out}
+  #wunschkette .lupe::after{content:"+";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;
+    background:rgba(255,253,250,.92);box-shadow:0 0 0 1px #c9ab64;color:#5e4a2c;font:400 20px/27px var(--sans);text-align:center}
+  #wunschkette .lupe[data-stufe="2"]::after{content:"\2212"}
+  #wunschkette .lupe:focus-visible{outline:2px solid #c9ab64;outline-offset:2px}
 }
 
 /* 2. Kopfzeile (07.12.2026): Menü, Logo und die drei Symbole waren auf 375 px Breite 21 px zu breit,
